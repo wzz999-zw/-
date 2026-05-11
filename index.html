@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heartopia 攻略站 - 心之国全攻略指南</title>
+<meta name="description" content="Heartopia 心之国最全攻略站：赚钱指南、烹饪食谱、园艺种植、昆虫图鉴、兑换码，一站搞定！">
+<style>
+/* ====== Reset & Variables ====== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #e86b8a;
+  --primary-light: #fce4ec;
+  --primary-dark: #c2185b;
+  --accent: #7c4dff;
+  --accent-light: #ede7f6;
+  --bg: #fdf6f0;
+  --bg-card: #ffffff;
+  --text: #3a2d28;
+  --text-secondary: #7a6b63;
+  --border: #f0e4dc;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --info: #2196f3;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ====== Header ====== */
+.header {
+  background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e8eaf6 100%);
+  padding: 20px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: white;
+}
+.logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.logo-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Search */
+.search-box {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 2px solid var(--border);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.8);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+.search-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(232,107,138,0.15);
+}
+.search-box::before {
+  content: '🔍';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+}
+
+/* Nav */
+.nav {
+  background: rgba(255,255,255,0.6);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-link {
+  padding: 10px 16px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary);
+}
+.nav-link .emoji { font-size: 16px; }
+
+/* ====== Hero ====== */
+.hero {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+.hero-card {
+  background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 40%, #f3e5f5 100%);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(232,107,138,0.15);
+}
+.hero-card::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(124,77,255,0.08), transparent 70%);
+  border-radius: 50%;
+}
+.hero-title {
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.hero-title span {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 20px;
+  max-width: 500px;
+}
+.hero-stats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.7);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ====== Quick Codes Banner ====== */
+.codes-banner {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  padding: 0 20px;
+}
+.codes-inner {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: white;
+}
+.codes-inner .icon { font-size: 28px; flex-shrink: 0; }
+.codes-content { flex: 1; min-width: 200px; }
+.codes-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.codes-content p { font-size: 13px; opacity: 0.85; }
+.codes-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.code-tag {
+  background: rgba(255,255,255,0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.code-tag:hover { background: rgba(255,255,255,0.35); transform: scale(1.05); }
+.code-tag.copied { background: var(--success); border-color: var(--success); }
+
+/* ====== Section Layout ====== */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+.section {
+  margin-bottom: 40px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title .emoji { font-size: 24px; }
+.section-more {
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.section-more:hover { text-decoration: underline; }
+
+/* ====== Grid Cards ====== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+.card-icon.pink { background: #fce4ec; }
+.card-icon.purple { background: #ede7f6; }
+.card-icon.blue { background: #e3f2fd; }
+.card-icon.green { background: #e8f5e9; }
+.card-icon.orange { background: #fff3e0; }
+.card-icon.yellow { background: #fffde7; }
+
+.card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.card-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.card-tag.hot { background: #fff3e0; color: #e65100; }
+.card-tag.new { background: #e8f5e9; color: #2e7d32; }
+
+/* ====== Money Guide (Featured) ====== */
+.featured {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+.featured-header {
+  background: linear-gradient(135deg, #fff9c4, #fff176);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.featured-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+.featured-header .emoji { font-size: 24px; }
+.featured-body { padding: 24px; }
+
+.tier-list { display: flex; flex-direction: column; gap: 12px; }
+.tier {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.tier:hover { border-color: var(--primary); background: #fafafa; }
+.tier-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  color: white;
+  flex-shrink: 0;
+}
+.tier-badge.s { background: linear-gradient(135deg, #ff6f00, #ff8f00); }
+.tier-badge.a { background: linear-gradient(135deg, #7c4dff, #b388ff); }
+.tier-badge.b { background: linear-gradient(135deg, #2196f3, #64b5f6); }
+.tier-badge.c { background: linear-gradient(135deg, #78909c, #b0bec5); }
+.tier-info { flex: 1; }
+.tier-info h4 { font-size: 14px; font-weight: 700; }
+.tier-info p { font-size: 12px; color: var(--text-secondary); }
+.tier-profit {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--success);
+  white-space: nowrap;
+}
+
+/* ====== Recipe Table ====== */
+.recipe-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+.recipe-table th {
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.recipe-table td {
+  padding: 12px 16px;
+  font-size: 14px;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.recipe-table td:first-child {
+  border-left: 1px solid var(--border);
+  border-radius: 8px 0 0 8px;
+}
+.recipe-table td:last-child {
+  border-right: 1px solid var(--border);
+  border-radius: 0 8px 8px 0;
+}
+.recipe-table tr:hover td { background: var(--primary-light); }
+.recipe-name { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.recipe-price { font-weight: 700; color: var(--success); }
+.recipe-diff {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.recipe-diff.easy { background: #e8f5e9; color: #2e7d32; }
+.recipe-diff.medium { background: #fff3e0; color: #e65100; }
+.recipe-diff.hard { background: #fce4ec; color: #c62828; }
+
+/* ====== Bug Guide ====== */
+.bug-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+.bug-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.bug-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.bug-emoji { font-size: 36px; margin-bottom: 8px; display: block; }
+.bug-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.bug-price { font-size: 13px; color: var(--success); font-weight: 600; }
+.bug-time { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+.bug-rarity {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.bug-rarity.common { background: #e8f5e9; color: #2e7d32; }
+.bug-rarity.uncommon { background: #e3f2fd; color: #1565c0; }
+.bug-rarity.rare { background: #ede7f6; color: #6a1b9a; }
+.bug-rarity.legendary { background: #fff3e0; color: #e65100; }
+
+/* ====== Tips Sidebar ====== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+.tip-list { display: flex; flex-direction: column; gap: 12px; }
+.tip-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: all 0.2s;
+}
+.tip-card:hover { border-color: var(--primary); }
+.tip-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.tip-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.tip-card p { font-size: 12px; color: var(--text-secondary); }
+
+/* Sidebar widgets */
+.sidebar-widget {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.sidebar-widget h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.weather-list { display: flex; flex-direction: column; gap: 10px; }
+.weather-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.weather-item .emoji { font-size: 20px; }
+.weather-item .day { font-weight: 600; min-width: 60px; }
+.weather-item .desc { color: var(--text-secondary); }
+.weather-item.special { color: var(--primary-dark); font-weight: 600; }
+
+.update-list { display: flex; flex-direction: column; gap: 10px; }
+.update-item {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.update-item:last-child { border-bottom: none; padding-bottom: 0; }
+.update-date { font-size: 11px; color: var(--text-secondary); }
+.update-title { font-weight: 600; margin-top: 2px; }
+
+/* ====== Footer ====== */
+.footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding: 32px 20px;
+  text-align: center;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer p { font-size: 13px; color: var(--text-secondary); }
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 12px;
+}
+.footer-links a {
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: none;
+}
+.footer-links a:hover { text-decoration: underline; }
+
+/* ====== Search Results Overlay ====== */
+.search-results {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 200;
+}
+.search-results.show { display: block; }
+.search-result-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-result-item:hover { background: var(--primary-light); }
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item .emoji { font-size: 18px; }
+.search-result-item .title { font-size: 14px; font-weight: 600; }
+.search-result-item .desc { font-size: 12px; color: var(--text-secondary); }
+
+/* ====== Responsive ====== */
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: wrap; }
+  .search-box { max-width: 100%; order: 3; }
+  .hero-title { font-size: 22px; }
+  .hero-card { padding: 24px 20px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .bug-grid { grid-template-columns: repeat(2, 1fr); }
+  .codes-inner { flex-direction: column; text-align: center; }
+  .tier { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">💝</div>
+      <div>
+        <div class="logo-text">Heartopia 攻略站</div>
+        <div class="logo-sub">心之国全攻略指南</div>
+      </div>
+    </a>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="搜索攻略、食谱、昆虫..." autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-link active"><span class="emoji">🏠</span>首页</a>
+      <a href="#money" class="nav-link"><span class="emoji">💰</span>赚钱攻略</a>
+      <a href="#cook" class="nav-link"><span class="emoji">🍳</span>烹饪食谱</a>
+      <a href="#garden" class="nav-link"><span class="emoji">🌱</span>园艺种植</a>
+      <a href="#bug" class="nav-link"><span class="emoji">🐛</span>昆虫图鉴</a>
+      <a href="#fish" class="nav-link"><span class="emoji">🐟</span>钓鱼图鉴</a>
+      <a href="#home-deco" class="nav-link"><span class="emoji">🏠</span>家园装饰</a>
+      <a href="#weather" class="nav-link"><span class="emoji">🌤</span>天气系统</a>
+      <a href="#codes" class="nav-link"><span class="emoji">🎁</span>兑换码</a>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-card">
+    <h1 class="hero-title">欢迎来到 <span>Heartopia 攻略站</span></h1>
+    <p class="hero-desc">一站式攻略指南，涵盖赚钱、烹饪、园艺、昆虫、钓鱼等全模块，助你高效经营心之国！</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-dot"></span>持续更新中</div>
+      <div class="stat">📚 120+ 攻略</div>
+      <div class="stat">🐛 80+ 昆虫图鉴</div>
+      <div class="stat">🍳 60+ 食谱</div>
+    </div>
+  </div>
+</section>
+
+<!-- Codes Banner -->
+<section class="codes-banner" id="codes">
+  <div class="codes-inner">
+    <div class="icon">🎁</div>
+    <div class="codes-content">
+      <h3>🎉 2026年5月最新兑换码</h3>
+      <p>点击复制兑换码，在游戏内设置 → 兑换码中使用</p>
+    </div>
+    <div class="codes-tags">
+      <span class="code-tag" onclick="copyCode(this, 'HEART2026')">HEART2026</span>
+      <span class="code-tag" onclick="copyCode(this, 'BLOOM2026')">BLOOM2026</span>
+      <span class="code-tag" onclick="copyCode(this, 'SPRING26')">SPRING26</span>
+      <span class="code-tag" onclick="copyCode(this, 'GARDEN')">GARDEN</span>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<main class="main">
+
+  <!-- ====== Section: Modules ====== -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title"><span class="emoji">📖</span>攻略模块</h2>
+    </div>
+    <div class="card-grid">
+      <a href="#money" class="card">
+        <div class="card-icon pink">💰</div>
+        <h3>赚钱攻略</h3>
+        <p>从新手到大佬的全阶段赚钱路线，果酱、烹饪、花卉收益对比</p>
+        <span class="card-tag hot">🔥 热门</span>
+      </a>
+      <a href="#cook" class="card">
+        <div class="card-icon orange">🍳</div>
+        <h3>烹饪食谱</h3>
+        <p>全食谱解锁条件、材料获取、利润分析与烹饪布局推荐</p>
+      </a>
+      <a href="#garden" class="card">
+        <div class="card-icon green">🌱</div>
+        <h3>园艺种植</h3>
+        <p>作物收益表、种植周期、花卉杂交配方与高效浇水技巧</p>
+      </a>
+      <a href="#bug" class="card">
+        <div class="card-icon purple">🐛</div>
+        <h3>昆虫图鉴</h3>
+        <p>全昆虫出现条件（时间/天气/地点）、稀有虫捕捉技巧</p>
+      </a>
+      <a href="#fish" class="card">
+        <div class="card-icon blue">🐟</div>
+        <h3>钓鱼图鉴</h3>
+        <p>全鱼类出现条件、鱼饵配方、传说鱼出没地点</p>
+      </a>
+      <a href="#home-deco" class="card">
+        <div class="card-icon yellow">🏡</div>
+        <h3>家园装饰</h3>
+        <p>评分公式解析、家具摆放策略、高分布局模板</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ====== Section: Money Guide ====== -->
+  <section class="section" id="money">
+    <div class="featured">
+      <div class="featured-header">
+        <span class="emoji">💰</span>
+        <h2>赚钱效率排行（2026年5月版）</h2>
+      </div>
+      <div class="featured-body">
+        <div class="tier-list">
+          <div class="tier">
+            <div class="tier-badge s">S</div>
+            <div class="tier-info">
+              <h4>🍓 草莓/葡萄果酱</h4>
+              <p>园艺等级10+解锁，种植→制酱→出售，30分钟一轮</p>
+            </div>
+            <div class="tier-profit">~50,000/轮</div>
+          </div>
+          <div class="tier">
+            <div class="tier-badge a">A</div>
+            <div class="tier-info">
+              <h4>🍳 四炉灶烹饪流</h4>
+              <p>四炉灶朝中心摆放，同时烹饪多道菜，效率拉满</p>
+            </div>
+            <div class="tier-profit">~35,000/轮</div>
+          </div>
+          <div class="tier">
+            <div class="tier-badge a">A</div>
+            <div class="tier-info">
+              <h4>🌹 稀有花卉杂交</h4>
+              <p>玫瑰、百合杂交品种售价极高，需多人浇水加速</p>
+            </div>
+            <div class="tier-profit">~30,000/轮</div>
+          </div>
+          <div class="tier">
+            <div class="tier-badge b">B</div>
+            <div class="tier-info">
+              <h4>🍎 果树循环采集</h4>
+              <p>每棵树只敲一次取水果，2分钟重置，省体力高效率</p>
+            </div>
+            <div class="tier-profit">~15,000/轮</div>
+          </div>
+          <div class="tier">
+            <div class="tier-badge c">C</div>
+            <div class="tier-info">
+              <h4>🐛 抓虫 / 🐟 钓鱼</h4>
+              <p>收益不稳定，但稀有品种价值高，适合顺手做</p>
+            </div>
+            <div class="tier-profit">~5,000/轮</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Column: Cook + Sidebar -->
+  <div class="two-col">
+    <div>
+      <!-- ====== Section: Cooking ====== -->
+      <section class="section" id="cook">
+        <div class="section-header">
+          <h2 class="section-title"><span class="emoji">🍳</span>热门烹饪食谱</h2>
+          <a href="#" class="section-more">查看全部 →</a>
+        </div>
+        <table class="recipe-table">
+          <thead>
+            <tr>
+              <th>食谱</th>
+              <th>材料</th>
+              <th>售价</th>
+              <th>难度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="recipe-name">🍓 草莓果酱</span></td>
+              <td>草莓 ×3</td>
+              <td><span class="recipe-price">8,500</span></td>
+              <td><span class="recipe-diff easy">简单</span></td>
+            </tr>
+            <tr>
+              <td><span class="recipe-name">🍇 葡萄果酱</span></td>
+              <td>葡萄 ×3</td>
+              <td><span class="recipe-price">9,200</span></td>
+              <td><span class="recipe-diff easy">简单</span></td>
+            </tr>
+            <tr>
+              <td><span class="recipe-name">🍄 烤蘑菇</span></td>
+              <td>蘑菇 ×2</td>
+              <td><span class="recipe-price">3,200</span></td>
+              <td><span class="recipe-diff easy">简单</span></td>
+            </tr>
+            <tr>
+              <td><span class="recipe-name">🍰 混合蛋糕</span></td>
+              <td>面粉 + 鸡蛋 + 草莓</td>
+              <td><span class="recipe-price">12,800</span></td>
+              <td><span class="recipe-diff medium">中等</span></td>
+            </tr>
+            <tr>
+              <td><span class="recipe-name">🥘 彩虹炖菜</span></td>
+              <td>彩虹花 + 土豆 + 胡萝卜</td>
+              <td><span class="recipe-price">18,500</span></td>
+              <td><span class="recipe-diff hard">困难</span></td>
+            </tr>
+            <tr>
+              <td><span class="recipe-name">🍕 海鲜披萨</span></td>
+              <td>面粉 + 虾 + 奶酪</td>
+              <td><span class="recipe-price">15,600</span></td>
+              <td><span class="recipe-diff medium">中等</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ====== Section: Bug Guide ====== -->
+      <section class="section" id="bug">
+        <div class="section-header">
+          <h2 class="section-title"><span class="emoji">🐛</span>昆虫图鉴（部分）</h2>
+          <a href="#" class="section-more">查看全部 →</a>
+        </div>
+        <div class="bug-grid">
+          <div class="bug-card">
+            <span class="bug-emoji">🦋</span>
+            <div class="bug-name">彩虹蝶</div>
+            <div class="bug-price">💰 12,000</div>
+            <div class="bug-time">🌤 彩虹天 · 白天</div>
+            <span class="bug-rarity legendary">传说</span>
+          </div>
+          <div class="bug-card">
+            <span class="bug-emoji">🪲</span>
+            <div class="bug-name">金龟子</div>
+            <div class="bug-price">💰 6,000</div>
+            <div class="bug-time">🌙 夜晚 · 树干</div>
+            <span class="bug-rarity rare">稀有</span>
+          </div>
+          <div class="bug-card">
+            <span class="bug-emoji">🐝</span>
+            <div class="bug-name">花蜜蜂</div>
+            <div class="bug-price">💰 2,500</div>
+            <div class="bug-time">☀️ 晴天 · 花丛</div>
+            <span class="bug-rarity uncommon">少见</span>
+          </div>
+          <div class="bug-card">
+            <span class="bug-emoji">🦗</span>
+            <div class="bug-name">草蟋蟀</div>
+            <div class="bug-price">💰 800</div>
+            <div class="bug-time">🕐 全天 · 草地</div>
+            <span class="bug-rarity common">普通</span>
+          </div>
+          <div class="bug-card">
+            <span class="bug-emoji">🐞</span>
+            <div class="bug-name">七星瓢虫</div>
+            <div class="bug-price">💰 1,200</div>
+            <div class="bug-time">☀️ 白天 · 花丛</div>
+            <span class="bug-rarity common">普通</span>
+          </div>
+          <div class="bug-card">
+            <span class="bug-emoji">🕷️</span>
+            <div class="bug-name">月光蜘蛛</div>
+            <div class="bug-price">💰 4,500</div>
+            <div class="bug-time">🌙 夜晚 · 网上</div>
+            <span class="bug-rarity rare">稀有</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sidebar -->
+    <aside>
+      <!-- Weather Widget -->
+      <div class="sidebar-widget" id="weather">
+        <h3>🌤 本周天气预报</h3>
+        <div class="weather-list">
+          <div class="weather-item">
+            <span class="emoji">☀️</span>
+            <span class="day">周一</span>
+            <span class="desc">晴天 · 适合采集</span>
+          </div>
+          <div class="weather-item">
+            <span class="emoji">🌧️</span>
+            <span class="day">周二</span>
+            <span class="desc">雨天 · 鱼群活跃</span>
+          </div>
+          <div class="weather-item">
+            <span class="emoji">⛅</span>
+            <span class="day">周三</span>
+            <span class="desc">多云 · 正常</span>
+          </div>
+          <div class="weather-item">
+            <span class="emoji">☀️</span>
+            <span class="day">周四</span>
+            <span class="desc">晴天 · 适合种植</span>
+          </div>
+          <div class="weather-item">
+            <span class="emoji">🌧️</span>
+            <span class="day">周五</span>
+            <span class="desc">雨天 · 省浇水</span>
+          </div>
+          <div class="weather-item special">
+            <span class="emoji">🌈</span>
+            <span class="day">周六</span>
+            <span class="desc">彩虹天！自动增益</span>
+          </div>
+          <div class="weather-item">
+            <span class="emoji">⛅</span>
+            <span class="day">周日</span>
+            <span class="desc">多云 · 正常</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips Widget -->
+      <div class="sidebar-widget">
+        <h3>💡 今日小贴士</h3>
+        <div class="tip-list">
+          <div class="tip-card">
+            <div class="tip-num">1</div>
+            <div>
+              <h4>果树只敲一次</h4>
+              <p>第一次敲击掉水果，后面只掉木材。每棵树敲一次就走，2分钟后重置。</p>
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">2</div>
+            <div>
+              <h4>彩虹天别用花束</h4>
+              <p>彩虹天气自动获得增益，彩虹花束留到普通天再用！</p>
+            </div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-num">3</div>
+            <div>
+              <h4>票根要攒着</h4>
+              <p>展览会票根可在扭蛋轮换间保留，等好东西再抽。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Updates Widget -->
+      <div class="sidebar-widget">
+        <h3>📢 最近更新</h3>
+        <div class="update-list">
+          <div class="update-item">
+            <div class="update-date">2026-05-10</div>
+            <div class="update-title">新增5月兑换码 4个</div>
+          </div>
+          <div class="update-item">
+            <div class="update-date">2026-05-08</div>
+            <div class="update-title">更新烹饪食谱至v3.2版本</div>
+          </div>
+          <div class="update-item">
+            <div class="update-date">2026-05-05</div>
+            <div class="update-title">新增春季昆虫出现条件</div>
+          </div>
+          <div class="update-item">
+            <div class="update-date">2026-05-01</div>
+            <div class="update-title">劳动节活动攻略上线</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ====== Section: Advanced Tips ====== -->
+  <section class="section" id="garden">
+    <div class="section-header">
+      <h2 class="section-title"><span class="emoji">🌱</span>园艺进阶技巧</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon green">🥔</div>
+        <h3>新手首选：土豆+番茄</h3>
+        <p>生长周期短，适合快速升级园艺等级。连续种植3天可升到10级。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon pink">🌹</div>
+        <h3>花卉杂交配方</h3>
+        <p>红玫瑰 + 白玫瑰 = 粉玫瑰（稀有）。需要相邻种植+频繁浇水。</p>
+        <span class="card-tag new">NEW</span>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">💧</div>
+        <h3>多人浇水加速</h3>
+        <p>在花园旁放告示牌邀请访客浇水，杂交成功率大幅提升！</p>
+      </div>
+      <div class="card">
+        <div class="card-icon orange">📊</div>
+        <h3>作物收益对比表</h3>
+        <p>草莓 > 葡萄 > 番茄 > 土豆。中期转草莓果酱路线最赚钱。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p>💝 Heartopia 攻略站 · 非官方玩家社区 · 内容仅供参考</p>
+    <div class="footer-links">
+      <a href="#">关于本站</a>
+      <a href="#">反馈建议</a>
+      <a href="#">加入社群</a>
+      <a href="#">投稿攻略</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ====== Search Data ======
+const searchData = [
+  { emoji: '🍓', title: '草莓果酱赚钱法', desc: '园艺10+解锁，最稳赚钱方式', section: 'money' },
+  { emoji: '🍇', title: '葡萄果酱配方', desc: '葡萄×3，售价9,200', section: 'cook' },
+  { emoji: '🍳', title: '四炉灶烹饪布局', desc: '四灶朝中心，效率拉满', section: 'cook' },
+  { emoji: '🌈', title: '彩虹花束使用时机', desc: '彩虹天别用！留到普通天', section: 'money' },
+  { emoji: '🦋', title: '彩虹蝶捕捉', desc: '传说级，仅彩虹天白天出现', section: 'bug' },
+  { emoji: '🪲', title: '金龟子捕捉', desc: '稀有，夜晚树干出没', section: 'bug' },
+  { emoji: '🌹', title: '玫瑰杂交配方', desc: '红+白=粉玫瑰，需频繁浇水', section: 'garden' },
+  { emoji: '🥔', title: '新手种植推荐', desc: '土豆+番茄快速升级', section: 'garden' },
+  { emoji: '🍎', title: '果树采集技巧', desc: '每棵只敲一次，2分钟重置', section: 'money' },
+  { emoji: '🎫', title: '展览会票根', desc: '攒着别花，等好扭蛋再抽', section: 'money' },
+  { emoji: '🎁', title: 'HEART2026 兑换码', desc: '2026年5月有效', section: 'codes' },
+  { emoji: '🎁', title: 'BLOOM2026 兑换码', desc: '2026年5月有效', section: 'codes' },
+  { emoji: '🐟', title: '钓鱼技巧', desc: '雨天鱼群更活跃', section: 'fish' },
+  { emoji: '🏡', title: '家园评分攻略', desc: '放高级家具+五星收藏品', section: 'home-deco' },
+  { emoji: '🌤', title: '彩虹天气', desc: '自动获得采集制作增益', section: 'weather' },
+];
+
+// ====== Search ======
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+
+searchInput.addEventListener('input', function() {
+  const q = this.value.trim().toLowerCase();
+  if (!q) { searchResults.classList.remove('show'); return; }
+  
+  const matches = searchData.filter(item =>
+    item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+  );
+  
+  if (matches.length === 0) {
+    searchResults.innerHTML = '<div style="padding:16px;text-align:center;color:#999;font-size:14px;">没有找到相关攻略</div>';
+  } else {
+    searchResults.innerHTML = matches.map(item =>
+      `<div class="search-result-item" onclick="document.getElementById('${item.section}').scrollIntoView({behavior:'smooth'});searchResults.classList.remove('show');searchInput.value='';">
+        <span class="emoji">${item.emoji}</span>
+        <div>
+          <div class="title">${item.title}</div>
+          <div class="desc">${item.desc}</div>
+        </div>
+      </div>`
+    ).join('');
+  }
+  searchResults.classList.add('show');
+});
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.search-box')) searchResults.classList.remove('show');
+});
+
+// ====== Copy Code ======
+function copyCode(el, code) {
+  navigator.clipboard.writeText(code).then(() => {
+    el.classList.add('copied');
+    el.textContent = '✅ 已复制';
+    setTimeout(() => {
+      el.classList.remove('copied');
+      el.textContent = code;
+    }, 1500);
+  }).catch(() => {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    el.classList.add('copied');
+    el.textContent = '✅ 已复制';
+    setTimeout(() => {
+      el.classList.remove('copied');
+      el.textContent = code;
+    }, 1500);
+  });
+}
+
+// ====== Nav Active State ======
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('section[id], aside [id]').forEach(section => {
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>
